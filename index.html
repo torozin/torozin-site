@@ -9,16 +9,16 @@
 <meta property="og:title" content="Torozin — Encontre empresas do RJ por bairro e segmento">
 <meta property="og:description" content="Prospecção B2B no Rio de Janeiro: filtre, aborde no WhatsApp e organize retornos. 7 dias grátis, sem cartão.">
 <meta property="og:url" content="https://torozin.com.br/">
-<meta property="og:image" content="https://torozin.com.br/torozin.png">
+<meta property="og:image" content="https://torozin.com.br/logo.png">
 <link rel="canonical" href="https://torozin.com.br/">
-<link rel="icon" href="torozin.png">
+<link rel="icon" href="simbolo.png">
 <style>
 :root{--ink:#20242B;--muted:#667085;--paper:#F7F3EC;--card:#fff;--line:#E7DFD2;--red:#B33A2B;--red-d:#932D21;--tan:#C98A4B}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
 .logo{display:flex;gap:10px;align-items:center;font-family:Georgia,serif;font-size:1.5rem;font-weight:700;color:var(--ink);text-decoration:none}
-.logo img{width:44px;height:44px;object-fit:cover;border-radius:50%}
+.logo img{width:48px;height:48px;object-fit:contain}
 nav a{color:var(--ink);text-decoration:none;margin-left:22px;font-weight:600}
 .btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:12px}
 .btn:hover{background:var(--red-d)}
@@ -51,12 +51,16 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);f
 footer a{color:var(--muted)}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding:24px 0 40px}.hero-img{max-width:240px;order:-1}.proof,.grid{grid-template-columns:1fr}.price{grid-template-columns:1fr}nav a{margin-left:14px}}
 </style>
+<!-- Analytics: substitua G-XXXXXXXXXX pelo ID do GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.href.includes('modo=cadastrar'))gtag('event','clique_cta_cadastro');});</script>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <a class="logo" href="/"><img src="torozin.png" alt="">Torozin</a>
-  <nav><a href="#como-funciona">Como funciona</a><a href="#preco">Preço</a><a href="/blog/">Blog</a><a href="https://app.torozin.com.br/">Entrar</a></nav>
+  <a class="logo" href="/"><img src="simbolo.png" alt="">Torozin</a>
+  <nav><a href="#amostra">Amostra grátis</a><a href="#como-funciona">Como funciona</a><a href="#preco">Preço</a><a href="/blog/">Blog</a><a href="https://app.torozin.com.br/">Entrar</a></nav>
 </header>
 
 <main>
@@ -80,6 +84,28 @@ footer a{color:var(--muted)}
   <div><b>R$ 29,90</b><span>PRO promocional por mês</span></div>
 </div>
 
+
+<section id="amostra">
+  <div class="eyebrow">Amostra grátis · sem cadastro</div>
+  <h2>Veja o faro do Torozin no seu bairro</h2>
+  <p class="sub">Escolha um bairro e um segmento e veja como fica uma lista de abordagem. É uma prévia ilustrativa — a lista real, com sócio e telefone, você monta no teste grátis.</p>
+  <div class="cta">
+    <select id="am-bairro" aria-label="Bairro"><option>Botafogo</option><option>Tijuca</option><option>Barra da Tijuca</option><option>Centro</option><option>Campo Grande</option></select>
+    <select id="am-segmento" aria-label="Segmento"><option>Restaurantes e bares</option><option>Clínicas e saúde</option><option>Beleza e estética</option><option>Oficinas e autopeças</option><option>Pet shops</option></select>
+    <button class="btn" id="am-btn" type="button">Farejar amostra</button>
+  </div>
+  <div id="am-resultado"></div>
+</section>
+<script>
+document.getElementById('am-btn').addEventListener('click',function(){
+  var b=document.getElementById('am-bairro').value,s=document.getElementById('am-segmento').value;
+  var linhas=['A · 88','A · 81','B · 72','B · 64','C · 47'].map(function(p,i){
+    return '<div class="card"><b>Empresa '+(i+1)+' — '+s.split(' ')[0]+' em '+b+'</b><br>Prioridade '+p+' · sócio identificado · celular válido<br><span class="micro">Nome, sócio e telefone liberados no teste grátis</span></div>';
+  }).join('');
+  document.getElementById('am-resultado').innerHTML='<div class="grid">'+linhas+'</div><p class="cta"><a class="btn" href="https://app.torozin.com.br/?modo=cadastrar">Ver a lista real de '+b+' — 7 dias grátis</a></p>';
+  if(window.gtag)gtag('event','amostra_gratis',{bairro:b,segmento:s});
+});
+</script>
 <section id="como-funciona">
   <h2>Do território à conversa, sem planilha perdida</h2>
   <div class="grid">
