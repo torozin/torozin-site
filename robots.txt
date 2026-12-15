@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://torozin.com.br/sitemap.xml
