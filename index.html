@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Torozin — Encontre empresas do RJ por bairro e segmento</title>
+<title>Torozin: Encontre empresas do RJ por bairro e segmento</title>
 <meta name="description" content="Prospecção B2B no Rio de Janeiro: filtre empresas por município, bairro, rua e segmento, aborde no WhatsApp e organize retornos. 7 dias grátis, sem cartão.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Torozin — Encontre empresas do RJ por bairro e segmento">
+<meta property="og:title" content="Torozin: Encontre empresas do RJ por bairro e segmento">
 <meta property="og:description" content="Prospecção B2B no Rio de Janeiro: filtre, aborde no WhatsApp e organize retornos. 7 dias grátis, sem cartão.">
 <meta property="og:url" content="https://torozin.com.br/">
 <meta property="og:image" content="https://torozin.com.br/logo.png">
@@ -88,7 +88,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&
 <section id="amostra">
   <div class="eyebrow">Amostra grátis · sem cadastro</div>
   <h2>Veja o faro do Torozin no seu bairro</h2>
-  <p class="sub">Escolha um bairro e um segmento e veja como fica uma lista de abordagem. É uma prévia ilustrativa — a lista real, com sócio e telefone, você monta no teste grátis.</p>
+  <p class="sub">Escolha um bairro e um segmento e veja como fica uma lista de abordagem. É uma prévia ilustrativa: a lista real, com sócio e telefone, você monta no teste grátis.</p>
   <div class="cta">
     <select id="am-bairro" aria-label="Bairro"><option>Botafogo</option><option>Tijuca</option><option>Barra da Tijuca</option><option>Centro</option><option>Campo Grande</option></select>
     <select id="am-segmento" aria-label="Segmento"><option>Restaurantes e bares</option><option>Clínicas e saúde</option><option>Beleza e estética</option><option>Oficinas e autopeças</option><option>Pet shops</option></select>
@@ -100,9 +100,9 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&
 document.getElementById('am-btn').addEventListener('click',function(){
   var b=document.getElementById('am-bairro').value,s=document.getElementById('am-segmento').value;
   var linhas=['A · 88','A · 81','B · 72','B · 64','C · 47'].map(function(p,i){
-    return '<div class="card"><b>Empresa '+(i+1)+' — '+s.split(' ')[0]+' em '+b+'</b><br>Prioridade '+p+' · sócio identificado · celular válido<br><span class="micro">Nome, sócio e telefone liberados no teste grátis</span></div>';
+    return '<div class="card"><b>Empresa '+(i+1)+': '+s.split(' ')[0]+' em '+b+'</b><br>Prioridade '+p+' · sócio identificado · celular válido<br><span class="micro">Nome, sócio e telefone liberados no teste grátis</span></div>';
   }).join('');
-  document.getElementById('am-resultado').innerHTML='<div class="grid">'+linhas+'</div><p class="cta"><a class="btn" href="https://app.torozin.com.br/?modo=cadastrar">Ver a lista real de '+b+' — 7 dias grátis</a></p>';
+  document.getElementById('am-resultado').innerHTML='<div class="grid">'+linhas+'</div><p class="cta"><a class="btn" href="https://app.torozin.com.br/?modo=cadastrar">Ver a lista real de '+b+': 7 dias grátis</a></p>';
   if(window.gtag)gtag('event','amostra_gratis',{bairro:b,segmento:s});
 });
 </script>
@@ -147,7 +147,7 @@ document.getElementById('am-btn').addEventListener('click',function(){
 </main>
 
 <footer>
-  <span>Torozin — prospecção B2B no Rio de Janeiro.</span>
+  <span>Torozin: prospecção B2B no Rio de Janeiro.</span>
   <span><a href="/blog/">Blog</a> · <a href="/termos/">Termos</a> · <a href="/privacidade/">Privacidade</a> · <a href="https://app.torozin.com.br/">Acessar plataforma</a></span>
 </footer>
 </div>
