@@ -87,7 +87,7 @@ footer a{color:var(--muted)}
 <div class="proof">
   <div><b>+2,29 mi</b><span>empresas do RJ na base</span></div>
   <div><b>7 dias</b><span>grátis, sem cartão</span></div>
-  <div><b>R$ 29,90</b><span>PRO promocional por mês</span></div>
+  <div><b class="preco-pro">R$ 29,90</b><span>PRO promocional por mês</span></div>
 </div>
 
 
@@ -137,7 +137,8 @@ document.getElementById('am-btn').addEventListener('click',function(){
       <p>7 dias de teste sem cartão. Depois, plano PRO com exportação de listas e recursos completos.</p>
     </div>
     <div>
-      <div><span class="de">R$ 59,90</span> <span class="valor">R$ 29,90</span>/mês</div>
+      <div><span class="de">R$ 59,90</span> <span class="valor preco-pro">R$ 29,90</span>/mês</div>
+      <p class="promo-info" style="margin:10px 0 0;font-size:.92rem">Promoção até 31/12/2026: quem assinar garante <b>R$ 29,90/mês travado por 12 meses</b>, mesmo depois que o preço subir para R$ 39,90.</p>
       <p style="margin:12px 0"><a class="btn" href="https://app.torozin.com.br/?modo=cadastrar">Criar conta grátis</a></p>
     </div>
   </div>
@@ -148,7 +149,7 @@ document.getElementById('am-btn').addEventListener('click',function(){
   <p>Materiais gratuitos do Torozin, sem cadastro. Baixe, leia e encaminhe para quem precisa.</p>
   <div class="grid">
     <div class="card"><h3>Informativo: Reforma Tributária</h3><p>O que muda para as empresas com a reforma, o cronograma de 2026 a 2033, o que fazer agora e as perguntas mais comuns. Feito para contadores encaminharem aos seus clientes.</p><p><a class="btn" href="/informativo-reforma-tributaria.pdf" download>Baixar o informativo (PDF)</a></p></div>
-    <div class="card"><h3>Catálogo Torozin para Contadores</h3><p>As funcionalidades da plataforma, as oportunidades que ela abre para escritórios contábeis e como começar. Conteúdo personalizável para o seu escritório, a partir de R$ 29,90 por mês.</p><p><a class="btn" href="/catalogo-torozin-contadores.pdf" download>Baixar o catálogo (PDF)</a></p></div>
+    <div class="card"><h3>Catálogo Torozin para Contadores</h3><p>As funcionalidades da plataforma, as oportunidades que ela abre para escritórios contábeis e como começar. Conteúdo personalizável para o seu escritório, a partir de <span class="preco-pro">R$ 29,90</span> por mês.</p><p><a class="btn" href="/catalogo-torozin-contadores.pdf" download>Baixar o catálogo (PDF)</a></p></div>
   </div>
 </section>
 
@@ -167,5 +168,18 @@ document.getElementById('am-btn').addEventListener('click',function(){
   <span><a href="/blog/">Blog</a> · <a href="/termos/">Termos</a> · <a href="/privacidade/">Privacidade</a> · <a href="https://app.torozin.com.br/">Acessar plataforma</a></span>
 </footer>
 </div>
+<script>
+// Preco vigente: promocao de R$ 29,90 ate 31/12/2026 (America/Sao_Paulo);
+// a partir de 01/01/2027, novas assinaturas sao R$ 39,90.
+(function () {
+  try {
+    var hoje = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+    if (hoje > "2026-12-31") {
+      document.querySelectorAll(".preco-pro").forEach(function (el) { el.textContent = "R$ 39,90"; });
+      document.querySelectorAll(".promo-info").forEach(function (el) { el.style.display = "none"; });
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
